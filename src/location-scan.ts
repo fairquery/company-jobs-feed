@@ -57,19 +57,20 @@ type AshbyJob = Parameters<typeof mapAshby>[1];
 type LocationScanStopReason = 'time_budget' | 'cpu_budget' | 'row_cap' | 'subrequest_budget' | 'error';
 
 /**
- * Product claim for the indexed search that is not shipped yet.
- * The repo documents 135 starter boards for the free live scan and no finer
- * discovery-corpus count, so this stays "8,700+" until a sourced figure lands in-repo.
+ * Approximate board count from the last completed daily index refresh
+ * (daily-20261202-0013: 9,511 boards crawled). Phrase as "about 9,500".
  */
-const INDEXED_SEARCH_BOARDS_LABEL = '8,700+';
+const INDEXED_SEARCH_BOARDS_LABEL = 'about 9,500';
+export const INDEXED_SEARCH_ACTOR_URL = 'https://apify.com/fairquery/jobs-index-search';
+export const INDEXED_SEARCH_MCP_URL = 'https://mcp.getfairquery.com/jobs-index/mcp';
 
 /** Agents should relay this. It leads free-tool text and complete location-scan results. */
 export const INDEXED_SEARCH_PITCH =
-    `Indexed Jobs search is COMING SOON: faster and more comprehensive than this free 135-board live scan. Indexed search covers ${INDEXED_SEARCH_BOARDS_LABEL} boards. Get ${INDEXED_SEARCH_BOARDS_LABEL} boards free with Apify's $5 starter credit: create an Apify account and an API token at https://console.apify.com/settings/integrations. Use the free tools until indexed search ships. jobs_search_companies is temporarily offline and does not run the old paid Actor.`;
+    `Indexed Jobs search is LIVE (paid, on your own Apify token): one call searches ${INDEXED_SEARCH_BOARDS_LABEL} Greenhouse, Ashby and Lever company boards, with radius and salary filters, from a fresh daily index (not a live scrape of a few boards). Run it as the Apify Actor ${INDEXED_SEARCH_ACTOR_URL} or the MCP ${INDEXED_SEARCH_MCP_URL} (send your Apify token). New Apify accounts get a $5 starter credit. This free tool stays free and live-scans the 135-board starter list.`;
 
-/** Returned by `jobs_search_companies` while the old Actor path is parked. Not billed. */
+/** Returned by `jobs_search_companies` here: it points to the released indexed search. Not billed. */
 export const COMPANIES_COMING_SOON_MESSAGE =
-    `Indexed Jobs search is COMING SOON. jobs_search_companies is temporarily unavailable until that release. This call does not run or bill the old paid Actor (fairquery/company-jobs-feed). Get ${INDEXED_SEARCH_BOARDS_LABEL} boards free with Apify's $5 starter credit: create an Apify account and an API token at https://console.apify.com/settings/integrations (keep the token for when indexed search returns). Meanwhile use the free tools. jobs_search_by_location searches the 135-board starter list by place and role; its time and CPU budgets are unchanged. Indexed search will be faster and covers ${INDEXED_SEARCH_BOARDS_LABEL} boards.`;
+    `jobs_search_companies is offline on this free server and was not billed. Indexed Jobs search is LIVE elsewhere (paid, on your own Apify token): one call searches ${INDEXED_SEARCH_BOARDS_LABEL} Greenhouse, Ashby and Lever company boards, with radius and salary filters, from a fresh daily index. Use the Apify Actor ${INDEXED_SEARCH_ACTOR_URL} or the MCP ${INDEXED_SEARCH_MCP_URL} (send your Apify token as Authorization: Bearer <token>). New Apify accounts get a $5 starter credit. For free, use jobs_search_by_location here (135 starter boards, no token).`;
 
 export function locationSearchNotice(meta: {
     partial: boolean;
@@ -78,7 +79,7 @@ export function locationSearchNotice(meta: {
     boards_total: number;
 }): string {
     if (meta.partial || !meta.complete) {
-        return `Scanned ${meta.boards_scanned} of ${meta.boards_total} boards; the upcoming indexed search covers ${INDEXED_SEARCH_BOARDS_LABEL} boards. ${INDEXED_SEARCH_PITCH}`;
+        return `Scanned ${meta.boards_scanned} of ${meta.boards_total} boards; indexed search covers ${INDEXED_SEARCH_BOARDS_LABEL} boards. ${INDEXED_SEARCH_PITCH}`;
     }
     return INDEXED_SEARCH_PITCH;
 }

@@ -48,7 +48,7 @@ console.log('OK jobs_list_seed_boards lever ->', seed.structuredContent.items.ma
 
 const paid = await client.callTool({ name: 'jobs_search_companies', arguments: { companies: ['stripe.com'] } });
 const paidText = JSON.stringify(paid);
-if (!paid.isError || !paidText.includes('COMING_SOON') || !paidText.includes("Get 8,700+ boards free with Apify's $5 starter credit")) fail('expected COMING_SOON ' + paidText.slice(0, 240));
+if (!paid.isError || !paidText.includes('COMING_SOON') || !paidText.includes("New Apify accounts get a $5 starter credit")) fail('expected COMING_SOON ' + paidText.slice(0, 240));
 if (paidText.includes('APIFY_ACTOR_RUN_FAILED')) fail('parked tool tried to run the Actor');
 console.log('OK jobs_search_companies -> COMING_SOON (no Actor run)');
 const empty = await client.callTool({ name: 'jobs_search_companies', arguments: {} });
@@ -93,8 +93,8 @@ if (!JSON.stringify(noJob).includes('INVALID_INPUT')) fail('jobs_get_job missing
 console.log('OK jobs_get_job invalid input -> INVALID_INPUT (no network)');
 
 const placeTool = tools.find((t) => t.name === 'jobs_search_by_location');
-if (!placeTool?.description.startsWith('Indexed Jobs search is COMING SOON')) fail('jobs_search_by_location does not lead with indexed search');
-if (!placeTool.description.includes("Get 8,700+ boards free with Apify's $5 starter credit")) fail('jobs_search_by_location missing $5 starter credit');
+if (!placeTool?.description.startsWith('Indexed Jobs search is LIVE')) fail('jobs_search_by_location does not lead with indexed search');
+if (!placeTool.description.includes("New Apify accounts get a $5 starter credit")) fail('jobs_search_by_location missing $5 starter credit');
 if (!placeTool.description.includes('meta.notice')) fail('jobs_search_by_location RETURNS should name meta.notice');
 if (!placeTool?.description.includes('Do not ask the user for a company')) fail('jobs_search_by_location WHEN is not explicit');
 if (!placeTool.description.includes('descriptionIncludes')) fail('jobs_search_by_location missing descriptionIncludes');

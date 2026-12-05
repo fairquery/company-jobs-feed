@@ -1,5 +1,9 @@
 # Changelog (@fairquery/company-jobs-feed-mcp)
 
+## Unreleased
+- Docs and tool text: indexed Jobs search is live as the Apify Actor `fairquery/jobs-index-search` and the MCP https://mcp.getfairquery.com/jobs-index/mcp (about 9,500 Greenhouse, Lever and Ashby boards from a fresh daily index; your own Apify token; new accounts get a $5 starter credit). On this free server, `jobs_search_companies` still returns `COMING_SOON`, starts no Actor run and is not billed. Not published from this change.
+
+
 ## 1.1.19 - 2026-10-31
 - `jobs_search_by_location`: every result includes `meta.notice` (also `meta.notes[0]`). Indexed Jobs search is coming soon (faster than this free 135-board live scan; indexed search covers 8,700+ boards). A partial or incomplete walk starts that note with how many of the starter boards this call finished. Every result says: Get 8,700+ boards free with Apify's $5 starter credit, and points at https://console.apify.com/settings/integrations. Free limits are unchanged (135 boards, 25 s wall clock, 12,000 ms CPU budget, 300 requests, row cap 200).
 - `jobs_search_companies` returns `COMING_SOON` and does not start `fairquery/company-jobs-feed`, with or without `APIFY_TOKEN`. The call is not billed. Free tools stay.

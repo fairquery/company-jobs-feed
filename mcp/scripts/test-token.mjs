@@ -70,7 +70,7 @@ for (const sc of scenarios) {
     const r = await client.callTool(PAID_CALL);
     await client.close();
     const txt = r.content?.[0]?.text ?? '';
-    if (!r.isError || !txt.includes('COMING_SOON') || !txt.includes("Get 8,700+ boards free with Apify's $5 starter credit")) {
+    if (!r.isError || !txt.includes('COMING_SOON') || !txt.includes("New Apify accounts get a $5 starter credit")) {
         fail(`${sc.label}: expected COMING_SOON, got ${txt.slice(0, 180)}`);
     }
     if (txt.includes('APIFY_ACTOR_RUN_FAILED') || txt.includes('fairquery~company-jobs-feed')) fail(`${sc.label}: parked tool tried to run the Actor`);

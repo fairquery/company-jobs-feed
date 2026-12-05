@@ -2,7 +2,7 @@
   "name": "@fairquery/company-jobs-feed-mcp",
   "version": "1.1.19",
   "mcpName": "com.getfairquery/company-jobs-feed-mcp",
-  "description": "COMING SOON: indexed Jobs search (faster, 8,700+ boards). Get 8,700+ boards free with Apify's $5 starter credit. Free stdio MCP tools for live Greenhouse, Lever and Ashby boards plus named Personio, Pinpoint and Gem feeds (135-board starter list, unchanged budgets). jobs_search_companies is temporarily offline until indexed search ships.",
+  "description": "Indexed Jobs search is live (about 9,500 boards, faster than the free 135-board live scan): Apify Actor fairquery/jobs-index-search or https://mcp.getfairquery.com/jobs-index/mcp (your own Apify token; new accounts get a $5 starter credit). Free stdio MCP tools for live Greenhouse, Lever and Ashby boards plus named Personio, Pinpoint and Gem feeds (135-board starter list, unchanged budgets). jobs_search_companies is offline on this server and is not billed.",
   "type": "module",
   "bin": {
     "company-jobs-feed-mcp": "dist/index.js"

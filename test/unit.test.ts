@@ -1607,10 +1607,10 @@ describe('jobs_search_by_location scan', () => {
         expect(result.maxBufferChars).toBeLessThan(250_000);
         expect(result.meta.partial).toBe(false);
         expect(result.meta.complete).toBe(true);
-        expect(result.meta.notice).toContain('Indexed Jobs search is COMING SOON');
-        expect(result.meta.notice).toContain('Indexed search covers 8,700+ boards');
-        expect(result.meta.notice).toContain("Get 8,700+ boards free with Apify's $5 starter credit");
-        expect(result.meta.notice).toContain('https://console.apify.com/settings/integrations');
+        expect(result.meta.notice).toContain('Indexed Jobs search is LIVE');
+        expect(result.meta.notice).toContain('one call searches about 9,500 Greenhouse, Ashby and Lever company boards');
+        expect(result.meta.notice).toContain('New Apify accounts get a $5 starter credit');
+        expect(result.meta.notice).toContain('https://apify.com/fairquery/jobs-index-search');
         expect(result.meta.notice.startsWith('Scanned')).toBe(false);
         expect(result.meta.notes[0]).toBe(result.meta.notice);
         expect(result.meta.jobs_matched).toBe(1);
@@ -1685,10 +1685,10 @@ describe('jobs_search_by_location scan', () => {
         expect(result.meta.notes.join('\n')).toContain('time_budget');
         expect(result.meta.notes.join('\n')).toContain('nothing was invented');
         expect(result.meta.notice).toBe(
-            `Scanned 2 of 3 boards; the upcoming indexed search covers 8,700+ boards. ${result.meta.notes[0].slice(result.meta.notes[0].indexOf('Indexed Jobs search'))}`,
+            `Scanned 2 of 3 boards; indexed search covers about 9,500 boards. ${result.meta.notes[0].slice(result.meta.notes[0].indexOf('Indexed Jobs search'))}`,
         );
         expect(result.meta.notes[0]).toBe(result.meta.notice);
-        expect(result.meta.notice.startsWith('Scanned 2 of 3 boards; the upcoming indexed search covers 8,700+ boards.')).toBe(true);
+        expect(result.meta.notice.startsWith('Scanned 2 of 3 boards; indexed search covers about 9,500 boards.')).toBe(true);
         expect(result.meta.complete).toBe(false);
         expect(result.meta.cut).toBe(true);
         expect(result.meta.boards_reached).toBe(2);

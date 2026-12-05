@@ -67,7 +67,7 @@ console.log(`PASS free tool ${freeCall.name} (no token)`);
 const paidCall = JSON.parse(process.env.MCPB_TEST_PAID_CALL);
 const pr = await client.callTool(paidCall);
 const txt = pr.content?.[0]?.text ?? '';
-if (!pr.isError || !txt.includes('COMING_SOON') || !txt.includes("Get 8,700+ boards free with Apify's $5 starter credit")) {
+if (!pr.isError || !txt.includes('COMING_SOON') || !txt.includes("New Apify accounts get a $5 starter credit")) {
     fail(`parked tool ${paidCall.name}: ${txt.slice(0, 200)}`);
 }
 console.log(`PASS parked tool ${paidCall.name} -> COMING_SOON (no Actor run)`);

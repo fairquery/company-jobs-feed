@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.getfairquery/company-jobs-feed-mcp",
   "title": "Fairquery Company Jobs Feed",
-  "description": "COMING SOON: indexed search, 8,700+ boards. Apify $5 credit. Free 135-board scan.",
+  "description": "Indexed Jobs search is live: jobs-index-search or /jobs-index/mcp. Free 135-board scan.",
   "websiteUrl": "https://getfairquery.com/posts/live-job-listings-api-greenhouse-lever-ashby/",
   "version": "1.1.19",
   "packages": [
@@ -16,7 +16,7 @@
       "environmentVariables": [
         {
           "name": "APIFY_TOKEN",
-          "description": "Optional. Create an Apify API token at https://console.apify.com/settings/integrations for when indexed Jobs search ships. Get 8,700+ boards free with Apify's $5 starter credit. jobs_search_companies is temporarily offline and does not bill your account. Leave empty to use the free tools.",
+          "description": "Optional. Your own Apify API token is used for paid indexed Jobs search on https://mcp.getfairquery.com/jobs-index/mcp or the Apify Actor fairquery/jobs-index-search, not on this free server. New accounts get a $5 starter credit: https://console.apify.com/settings/integrations. jobs_search_companies is offline here and does not bill your account. Leave empty to use the free tools.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

@@ -6,7 +6,7 @@ This **jobs API** reads the **official public job-board APIs of Greenhouse, Leve
 
 Every row says **when we verified it as currently published**, when the ATS says it was posted, **how old it is**, whether it looks **long-open** or **reposted**, and the exact API URL it came from. Filter by title, location, country, remote, department, salary and posting date, or run it on a schedule to get **only new or changed jobs**. No login, no proxies, no browser. LinkedIn, Workday, SmartRecruiters, Recruitee, Rippling and Workable are not supported. Rows are the result of your run. This Actor does not publish a public jobs directory.
 
-**Coming soon:** indexed Jobs search, faster and more comprehensive than the free 135-board live scan. Indexed search covers 8,700+ boards. Get 8,700+ boards free with Apify's $5 starter credit: create an Apify account and an API token at https://console.apify.com/settings/integrations. The free starter list stays at 135 boards. The MCP tool `jobs_search_companies` is temporarily offline and does not start this Actor.
+**Indexed Jobs search is live:** faster and more comprehensive than the free 135-board live scan. It searches about 9,500 Greenhouse, Lever and Ashby company boards from a fresh daily index, with place, radius and salary filters. Run it as the Apify Actor [fairquery/jobs-index-search](https://apify.com/fairquery/jobs-index-search) or the MCP at https://mcp.getfairquery.com/jobs-index/mcp, on your own Apify token (new accounts get a $5 starter credit: https://console.apify.com/settings/integrations). The free starter list stays at 135 boards. This Actor (`fairquery/company-jobs-feed`) is the live per-board feed, not the index. On the free Fairquery MCP, `jobs_search_companies` stays offline: it starts no run of this Actor and is not billed. Use `jobs_search_indexed` on the jobs-index MCP (or the Actor above) for the paid index.
 
 ## How much does it cost?
 
@@ -299,9 +299,9 @@ Default **256 MB** (max 512 MB), timeout 900 s. HTTP only (no browser, no proxy)
 
 ## MCP / Apify tools
 
-Indexed Jobs search is **coming soon** (faster than the free 135-board live scan, 8,700+ boards). Get 8,700+ boards free with Apify's $5 starter credit: create an account and an API token at https://console.apify.com/settings/integrations.
+Indexed Jobs search is **live** (faster than the free 135-board live scan, about 9,500 Greenhouse, Lever and Ashby boards, fresh daily index, radius and salary filters). Run it as the Apify Actor [fairquery/jobs-index-search](https://apify.com/fairquery/jobs-index-search) or the MCP at https://mcp.getfairquery.com/jobs-index/mcp. Create an Apify account and an API token at https://console.apify.com/settings/integrations; new accounts get a $5 starter credit.
 
-Free MCP tools, including `jobs_search_by_location` on the 135-board starter list, need no token. `jobs_search_companies` is temporarily offline and does not run this Actor. A direct run of this Actor on Apify is the previous product, not indexed search.
+Free MCP tools, including `jobs_search_by_location` on the 135-board starter list, need no token. On the free Fairquery MCP, `jobs_search_companies` stays offline and does not run this Actor. A direct run of this Actor on Apify is the live per-board feed, not indexed search.
 
 ## Troubleshooting
 
@@ -334,7 +334,7 @@ We only use endpoints the ATS documents for public, third-party use. Those five 
 
 **Is there a global search over all companies?**
 
-Indexed search is coming soon: faster than the free 135-board live scan, covering 8,700+ boards. Get 8,700+ boards free with Apify's $5 starter credit — create an Apify account and an API token at https://console.apify.com/settings/integrations. Until that ships, search covers the boards in your run. Set `useSeedList: true` to search the 135 verified starter boards (Greenhouse, Lever and Ashby only), or bring your own list. Personio accounts, Pinpoint subdomains and Gem vanities are never enumerated. The MCP tool `jobs_search_companies` is temporarily offline and does not start this Actor.
+Yes. Indexed Jobs search is live: about 9,500 Greenhouse, Lever and Ashby boards from a fresh daily index, with place, radius and salary filters. Run it as the Apify Actor [fairquery/jobs-index-search](https://apify.com/fairquery/jobs-index-search) or the MCP at https://mcp.getfairquery.com/jobs-index/mcp, on your own Apify token (new accounts get a $5 starter credit: https://console.apify.com/settings/integrations). This Actor still searches the boards in your run. Set `useSeedList: true` to search the 135 verified starter boards (Greenhouse, Lever and Ashby only), or bring your own list. Personio accounts, Pinpoint subdomains and Gem vanities are never enumerated. On the free Fairquery MCP, `jobs_search_companies` stays offline and does not start this Actor.
 
 **How much does it cost?**
 
@@ -342,7 +342,7 @@ $0.99 per 1,000 jobs + $0.50 per 1,000 boards, plus optional $0.29 per 1,000 re-
 
 **Can an AI agent call it?**
 
-Free place and board tools run in the Fairquery MCP server with no token. Indexed search (8,700+ boards) is coming soon. `jobs_search_companies` is temporarily offline and is not billed. Create an Apify account and token at https://console.apify.com/settings/integrations to use the $5 starter credit when indexed search ships.
+Free place and board tools run in the Fairquery MCP server with no token. Indexed Jobs search is live (about 9,500 boards) as the Apify Actor [fairquery/jobs-index-search](https://apify.com/fairquery/jobs-index-search) or the MCP at https://mcp.getfairquery.com/jobs-index/mcp, on your own Apify token; new accounts get a $5 starter credit at https://console.apify.com/settings/integrations. On the free Fairquery MCP, `jobs_search_companies` stays offline and is not billed.
 
 ## Fairquery family
 

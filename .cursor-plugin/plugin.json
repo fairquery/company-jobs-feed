@@ -2,7 +2,7 @@
   "name": "fairquery-company-jobs-feed",
   "displayName": "Fairquery Company Jobs Feed",
   "version": "1.1.1",
-  "description": "COMING SOON: indexed Jobs search (faster, 8,700+ boards). Get 8,700+ boards free with Apify's $5 starter credit. Free local Greenhouse, Lever and Ashby tools (135-board starter list). jobs_search_companies is temporarily offline.",
+  "description": "Indexed Jobs search is live (about 9,500 boards): Apify Actor fairquery/jobs-index-search or https://mcp.getfairquery.com/jobs-index/mcp (your Apify token; $5 starter credit for new accounts). Free local Greenhouse, Lever and Ashby tools (135-board starter list). jobs_search_companies is offline on this server.",
   "author": {
     "name": "Fairquery",
     "email": "info@getfairquery.com"
@@ -10,6 +10,14 @@
   "homepage": "https://getfairquery.com/posts/live-job-listings-api-greenhouse-lever-ashby/",
   "repository": "https://github.com/fairquery/company-jobs-feed",
   "license": "MIT",
-  "keywords": ["mcp", "jobs", "job-listings", "greenhouse", "lever", "ashby", "recruiting"],
+  "keywords": [
+    "mcp",
+    "jobs",
+    "job-listings",
+    "greenhouse",
+    "lever",
+    "ashby",
+    "recruiting"
+  ],
   "logo": "mcp/assets/icon.png"
 }

@@ -15,8 +15,8 @@ const fail = (m) => {
     process.exit(1);
 };
 
-const COMING_SOON_LEAD = 'Indexed Jobs search is COMING SOON';
-const STARTER_CREDIT = "Get 8,700+ boards free with Apify's $5 starter credit";
+const INDEX_LIVE_LEAD = 'Indexed Jobs search is LIVE';
+const STARTER_CREDIT = 'New Apify accounts get a $5 starter credit';
 
 delete process.env.APIFY_TOKEN;
 
@@ -115,13 +115,13 @@ await withClient(() => {
         if (!detail.description.includes(s)) fail(`jobs_get_job description lacks ${s}`);
     }
     const tokenMentions = detail.description.match(/APIFY_TOKEN/g) ?? [];
-    if (!detail.description.startsWith(COMING_SOON_LEAD)) fail('jobs_get_job description does not lead with indexed search');
+    if (!detail.description.startsWith(INDEX_LIVE_LEAD)) fail('jobs_get_job description does not lead with indexed search');
     if (!detail.description.includes(STARTER_CREDIT)) fail('jobs_get_job description missing $5 starter credit');
     if (tokenMentions.length !== 1) fail(`jobs_get_job description mentions APIFY_TOKEN ${tokenMentions.length} time(s)`);
     if (detail.annotations?.readOnlyHint !== true || detail.annotations?.openWorldHint !== true) fail('jobs_get_job annotations');
     const paid = tools.find((t) => t.name === 'jobs_search_companies');
-    if (!paid?.description.includes('temporarily unavailable')) fail('jobs_search_companies is not described as offline');
-    if (!paid.description.includes('does not run the Apify Actor')) fail('jobs_search_companies still offers the old Actor');
+    if (!paid?.description.includes('Offline on this free server')) fail('jobs_search_companies is not described as offline');
+    if (!paid.description.includes('does not run any Actor')) fail('jobs_search_companies still offers the old Actor');
     if (paid.description.includes('pay-per-event')) fail('jobs_search_companies still advertises the old paid SKU');
     if (!paid.inputSchema?.properties?.confirmOpen?.description?.includes('temporarily offline')) fail('confirmOpen still describes a live billed re-check');
     if (paid.annotations?.openWorldHint !== false) fail('parked jobs_search_companies should not be open-world');
@@ -306,7 +306,7 @@ await withClient(
         if (!JSON.stringify(meta.notes).includes('BOARD_NOT_FOUND')) fail('notes ' + JSON.stringify(meta.notes));
         if (JSON.stringify(meta.notes).includes('HOST_BLOCKED')) fail('unexpected block ' + JSON.stringify(meta.notes));
         if (calls.length - before !== meta.requests) fail(`requests ${calls.length - before} meta ${meta.requests}`);
-        if (!String(meta.notice).includes(STARTER_CREDIT) || !String(meta.notice).includes('Indexed Jobs search is COMING SOON')) fail('notice ' + meta.notice);
+        if (!String(meta.notice).includes(STARTER_CREDIT) || !String(meta.notice).includes('Indexed Jobs search is LIVE')) fail('notice ' + meta.notice);
         if (String(meta.notice).startsWith('Scanned')) fail('complete scan notice should not lead with a partial board count');
         if (meta.notes?.[0] !== meta.notice) fail('notice must be notes[0]');
         if (meta.partial !== false || meta.stop_reason != null || meta.complete !== true || meta.next_board_cursor !== null) {

@@ -1,17 +1,20 @@
 {
   "name": "fairquery-company-jobs-feed",
   "version": "1.1.19",
-  "description": "COMING SOON: indexed Jobs search (faster, 8,700+ boards). Get 8,700+ boards free with Apify's $5 starter credit. Free local Greenhouse, Lever and Ashby tools (135-board starter list). jobs_search_companies is temporarily offline.",
+  "description": "Indexed Jobs search is live (about 9,500 boards): Apify Actor fairquery/jobs-index-search or https://mcp.getfairquery.com/jobs-index/mcp (your Apify token; $5 starter credit for new accounts). Free local Greenhouse, Lever and Ashby tools (135-board starter list). jobs_search_companies is offline on this server.",
   "mcpServers": {
     "fairquery-jobs-feed": {
       "command": "npx",
-      "args": ["-y", "@fairquery/company-jobs-feed-mcp@1.1.19"]
+      "args": [
+        "-y",
+        "@fairquery/company-jobs-feed-mcp@1.1.19"
+      ]
     }
   },
   "settings": [
     {
       "name": "Apify API token (optional)",
-      "description": "For when indexed Jobs search returns. jobs_search_companies is temporarily offline and does not bill your Apify account. Create a token at https://console.apify.com/settings/integrations. Get 8,700+ boards free with Apify's $5 starter credit. Leave empty to use the free tools (135 starter boards).",
+      "description": "For paid indexed Jobs search on https://mcp.getfairquery.com/jobs-index/mcp or the Apify Actor fairquery/jobs-index-search, not this free server. jobs_search_companies is offline here and does not bill your Apify account. Create a token at https://console.apify.com/settings/integrations. New accounts get a $5 starter credit. Leave empty to use the free tools (135 starter boards).",
       "envVar": "APIFY_TOKEN",
       "sensitive": true
     }
