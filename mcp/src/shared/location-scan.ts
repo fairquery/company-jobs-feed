@@ -62,8 +62,8 @@ type LocationScanStopReason = 'time_budget' | 'cpu_budget' | 'row_cap' | 'subreq
  * (daily-20261202-0013: 9,511 boards crawled). Phrase as "about 9,500".
  */
 const INDEXED_SEARCH_BOARDS_LABEL = 'about 9,500';
-export const INDEXED_SEARCH_ACTOR_URL = 'https://apify.com/fairquery/jobs-index-search';
-export const INDEXED_SEARCH_MCP_URL = 'https://mcp.getfairquery.com/jobs-index/mcp';
+const INDEXED_SEARCH_ACTOR_URL = 'https://apify.com/fairquery/jobs-index-search';
+const INDEXED_SEARCH_MCP_URL = 'https://mcp.getfairquery.com/jobs-index/mcp';
 
 /** Agents should relay this. It leads free-tool text and complete location-scan results. */
 export const INDEXED_SEARCH_PITCH =
